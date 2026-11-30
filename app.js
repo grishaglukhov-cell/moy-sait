@@ -83,3 +83,10 @@ document.querySelectorAll('.lead-form').forEach(form=>{
   }finally{clearTimeout(timer);submitting=false;button.disabled=submitted;}
  });
 });
+
+const discountDialog=document.querySelector('#discount-dialog');
+let discountTrigger;
+document.querySelectorAll('[data-discount-open]').forEach(trigger=>trigger.addEventListener('click',event=>{event.preventDefault();discountTrigger=trigger;discountDialog.showModal();document.body.classList.add('modal-open');}));
+discountDialog.querySelector('.dialog-close').addEventListener('click',()=>discountDialog.close());
+discountDialog.addEventListener('click',event=>{if(event.target===discountDialog){const r=discountDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)discountDialog.close();}});
+discountDialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');discountTrigger?.focus({preventScroll:true});});
